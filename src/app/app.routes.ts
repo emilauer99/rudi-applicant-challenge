@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import {step2Guard} from './guards/step-2-guard';
+import {summaryGuard} from './guards/summary-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'step-1', pathMatch: 'full' },
@@ -9,5 +10,9 @@ export const routes: Routes = [
     loadComponent: () => import('./forms/step-two/step-two').then(m => m.StepTwo) ,
     canActivate: [step2Guard]
   },
-  { path: 'summary', loadComponent: () => import('./forms/summary/summary').then(m => m.Summary) },
+  {
+    path: 'summary',
+    loadComponent: () => import('./forms/summary/summary').then(m => m.Summary),
+    canActivate: [summaryGuard]
+  },
 ];
