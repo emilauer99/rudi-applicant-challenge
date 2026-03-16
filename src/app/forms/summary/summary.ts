@@ -52,4 +52,8 @@ export class Summary {
     this.wizardService.reset();
     this.router.navigate(['/step-1']);
   }
+
+  back(): void {
+    this.router.navigate(['/step-2']);
+  }
 }
